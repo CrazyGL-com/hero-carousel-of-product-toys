@@ -1,0 +1,41 @@
+{
+  "name": "@crazygl/hero-carousel-of-product-toys",
+  "version": "0.1.0",
+  "description": "Carousel of Product Toys — a slowly turning toy shelf where 5–8 chunky 3D product mascots rotate around the headline. Hover a toy to focus it; click to navigate.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./metadata.json": "./metadata.json",
+    "./style.css": "./style.css"
+  },
+  "files": [
+    "dist",
+    "metadata.json",
+    "style.css",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@crazygl/core": "^0.1.0",
+    "three": "^0.184.0"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "license": "Apache-2.0",
+  "author": "ybouane",
+  "homepage": "https://crazygl.com/hero/carousel-of-product-toys",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/crazygl-com/hero-carousel-of-product-toys.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,677 @@
+{
+  "name": "Carousel of Product Toys",
+  "slug": "carousel-of-product-toys",
+  "version": 1,
+  "description": "A slowly turning toy shelf \u2014 5\u20138 chunky plastic-toy product icons rotate around the headline like collectibles on a display stand. Hover a toy to bring it forward; click to navigate.",
+  "dependencies": [
+    "three"
+  ],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "three",
+    "3d",
+    "carousel",
+    "toys",
+    "products",
+    "playful",
+    "marketplace",
+    "saas",
+    "shelf",
+    "interactive"
+  ],
+  "category": "Playful",
+  "featured": true,
+  "poster": "/images/heroes/carousel-of-product-toys.png",
+  "install": {
+    "package": "@crazygl/hero-carousel-of-product-toys"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1180,
+    "managedHeight": true,
+    "defaultHeight": 720,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "interactive": true,
+    "supportsImages": false,
+    "supportsTransparency": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "All your\nfavourite tools.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "Browse the lineup \u2014 every product in the suite, lined up on a slow turntable like collectible toys. Hover one to bring it forward, click to dive in.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "media",
+            "label": "Media",
+            "type": "media",
+            "default": "",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>One suite.</h2><p>Every tool, on its own little stage.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Pick a favourite.</h2><p>Hover any toy to bring it forward.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>The shelf.</h1><p>Everything we make, in one place.</p>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Carousel",
+        "fields": [
+          {
+            "id": "toyCount",
+            "label": "Toy Count",
+            "type": "slider",
+            "default": 6,
+            "min": 3,
+            "max": 8,
+            "step": 1,
+            "description": "Number of toys on the turntable. 5\u20136 reads best; 8 starts to crowd."
+          },
+          {
+            "id": "rotationSpeed",
+            "label": "Rotation Speed",
+            "type": "slider",
+            "default": 0.05,
+            "min": 0,
+            "max": 0.3,
+            "step": 0.005,
+            "unit": "rad/s",
+            "description": "Slow drift \u2014 0.05 rad/s is roughly a 2-minute loop. Auto-rotation pauses while a toy is hovered."
+          },
+          {
+            "id": "hoverScale",
+            "label": "Hover Focus Scale",
+            "type": "slider",
+            "default": 1.25,
+            "min": 1,
+            "max": 1.5,
+            "step": 0.01,
+            "description": "How much the hovered toy scales up. Others gently shrink."
+          },
+          {
+            "id": "turntableTilt",
+            "label": "Turntable Tilt",
+            "type": "slider",
+            "default": 10,
+            "min": 0,
+            "max": 25,
+            "step": 0.5,
+            "unit": "\u00b0",
+            "description": "Forward tilt of the turntable plane. ~10\u00b0 gives the classic display-stand look."
+          },
+          {
+            "id": "pointerParallax",
+            "label": "Pointer Parallax",
+            "type": "slider",
+            "default": 0.4,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "Camera sway with pointer position. 0 disables; 1 is a strong dolly."
+          }
+        ]
+      },
+      {
+        "label": "Toy 1",
+        "fields": [
+          {
+            "id": "toy1Label",
+            "label": "Label",
+            "type": "text",
+            "default": "Inbox"
+          },
+          {
+            "id": "toy1Color",
+            "label": "Color",
+            "type": "color",
+            "default": "#ff7ea6"
+          },
+          {
+            "id": "toy1Emoji",
+            "label": "Emoji / Icon",
+            "type": "text",
+            "default": "\ud83d\udc8c"
+          },
+          {
+            "id": "toy1Shape",
+            "label": "Shape",
+            "type": "select",
+            "default": "cylinder",
+            "options": [
+              {
+                "label": "Cylinder",
+                "value": "cylinder"
+              },
+              {
+                "label": "Capsule",
+                "value": "capsule"
+              },
+              {
+                "label": "Cone",
+                "value": "cone"
+              },
+              {
+                "label": "Box",
+                "value": "box"
+              }
+            ]
+          },
+          {
+            "id": "onToy1Click",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+          }
+        ]
+      },
+      {
+        "label": "Toy 2",
+        "fields": [
+          {
+            "id": "toy2Label",
+            "label": "Label",
+            "type": "text",
+            "default": "Tasks"
+          },
+          {
+            "id": "toy2Color",
+            "label": "Color",
+            "type": "color",
+            "default": "#7cc7ff"
+          },
+          {
+            "id": "toy2Emoji",
+            "label": "Emoji / Icon",
+            "type": "text",
+            "default": "\u2705"
+          },
+          {
+            "id": "toy2Shape",
+            "label": "Shape",
+            "type": "select",
+            "default": "capsule",
+            "options": [
+              {
+                "label": "Cylinder",
+                "value": "cylinder"
+              },
+              {
+                "label": "Capsule",
+                "value": "capsule"
+              },
+              {
+                "label": "Cone",
+                "value": "cone"
+              },
+              {
+                "label": "Box",
+                "value": "box"
+              }
+            ]
+          },
+          {
+            "id": "onToy2Click",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+          }
+        ]
+      },
+      {
+        "label": "Toy 3",
+        "fields": [
+          {
+            "id": "toy3Label",
+            "label": "Label",
+            "type": "text",
+            "default": "Notes"
+          },
+          {
+            "id": "toy3Color",
+            "label": "Color",
+            "type": "color",
+            "default": "#ffd166"
+          },
+          {
+            "id": "toy3Emoji",
+            "label": "Emoji / Icon",
+            "type": "text",
+            "default": "\ud83d\udcdd"
+          },
+          {
+            "id": "toy3Shape",
+            "label": "Shape",
+            "type": "select",
+            "default": "box",
+            "options": [
+              {
+                "label": "Cylinder",
+                "value": "cylinder"
+              },
+              {
+                "label": "Capsule",
+                "value": "capsule"
+              },
+              {
+                "label": "Cone",
+                "value": "cone"
+              },
+              {
+                "label": "Box",
+                "value": "box"
+              }
+            ]
+          },
+          {
+            "id": "onToy3Click",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+          }
+        ]
+      },
+      {
+        "label": "Toy 4",
+        "fields": [
+          {
+            "id": "toy4Label",
+            "label": "Label",
+            "type": "text",
+            "default": "Calls"
+          },
+          {
+            "id": "toy4Color",
+            "label": "Color",
+            "type": "color",
+            "default": "#b6e388"
+          },
+          {
+            "id": "toy4Emoji",
+            "label": "Emoji / Icon",
+            "type": "text",
+            "default": "\ud83d\udcde"
+          },
+          {
+            "id": "toy4Shape",
+            "label": "Shape",
+            "type": "select",
+            "default": "cone",
+            "options": [
+              {
+                "label": "Cylinder",
+                "value": "cylinder"
+              },
+              {
+                "label": "Capsule",
+                "value": "capsule"
+              },
+              {
+                "label": "Cone",
+                "value": "cone"
+              },
+              {
+                "label": "Box",
+                "value": "box"
+              }
+            ]
+          },
+          {
+            "id": "onToy4Click",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+          }
+        ]
+      },
+      {
+        "label": "Toy 5",
+        "fields": [
+          {
+            "id": "toy5Label",
+            "label": "Label",
+            "type": "text",
+            "default": "Docs"
+          },
+          {
+            "id": "toy5Color",
+            "label": "Color",
+            "type": "color",
+            "default": "#c5a4ff"
+          },
+          {
+            "id": "toy5Emoji",
+            "label": "Emoji / Icon",
+            "type": "text",
+            "default": "\ud83d\udcda"
+          },
+          {
+            "id": "toy5Shape",
+            "label": "Shape",
+            "type": "select",
+            "default": "cylinder",
+            "options": [
+              {
+                "label": "Cylinder",
+                "value": "cylinder"
+              },
+              {
+                "label": "Capsule",
+                "value": "capsule"
+              },
+              {
+                "label": "Cone",
+                "value": "cone"
+              },
+              {
+                "label": "Box",
+                "value": "box"
+              }
+            ]
+          },
+          {
+            "id": "onToy5Click",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+          }
+        ]
+      },
+      {
+        "label": "Toy 6",
+        "fields": [
+          {
+            "id": "toy6Label",
+            "label": "Label",
+            "type": "text",
+            "default": "Charts"
+          },
+          {
+            "id": "toy6Color",
+            "label": "Color",
+            "type": "color",
+            "default": "#ff9b6a"
+          },
+          {
+            "id": "toy6Emoji",
+            "label": "Emoji / Icon",
+            "type": "text",
+            "default": "\ud83d\udcca"
+          },
+          {
+            "id": "toy6Shape",
+            "label": "Shape",
+            "type": "select",
+            "default": "box",
+            "options": [
+              {
+                "label": "Cylinder",
+                "value": "cylinder"
+              },
+              {
+                "label": "Capsule",
+                "value": "capsule"
+              },
+              {
+                "label": "Cone",
+                "value": "cone"
+              },
+              {
+                "label": "Box",
+                "value": "box"
+              }
+            ]
+          },
+          {
+            "id": "onToy6Click",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+          }
+        ]
+      },
+      {
+        "label": "Toy 7",
+        "fields": [
+          {
+            "id": "toy7Label",
+            "label": "Label",
+            "type": "text",
+            "default": "Pay"
+          },
+          {
+            "id": "toy7Color",
+            "label": "Color",
+            "type": "color",
+            "default": "#5be4c4"
+          },
+          {
+            "id": "toy7Emoji",
+            "label": "Emoji / Icon",
+            "type": "text",
+            "default": "\ud83d\udcb3"
+          },
+          {
+            "id": "toy7Shape",
+            "label": "Shape",
+            "type": "select",
+            "default": "capsule",
+            "options": [
+              {
+                "label": "Cylinder",
+                "value": "cylinder"
+              },
+              {
+                "label": "Capsule",
+                "value": "capsule"
+              },
+              {
+                "label": "Cone",
+                "value": "cone"
+              },
+              {
+                "label": "Box",
+                "value": "box"
+              }
+            ]
+          },
+          {
+            "id": "onToy7Click",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+          }
+        ]
+      },
+      {
+        "label": "Toy 8",
+        "fields": [
+          {
+            "id": "toy8Label",
+            "label": "Label",
+            "type": "text",
+            "default": "Mail"
+          },
+          {
+            "id": "toy8Color",
+            "label": "Color",
+            "type": "color",
+            "default": "#ffb3d9"
+          },
+          {
+            "id": "toy8Emoji",
+            "label": "Emoji / Icon",
+            "type": "text",
+            "default": "\u2709\ufe0f"
+          },
+          {
+            "id": "toy8Shape",
+            "label": "Shape",
+            "type": "select",
+            "default": "cylinder",
+            "options": [
+              {
+                "label": "Cylinder",
+                "value": "cylinder"
+              },
+              {
+                "label": "Capsule",
+                "value": "capsule"
+              },
+              {
+                "label": "Cone",
+                "value": "cone"
+              },
+              {
+                "label": "Box",
+                "value": "box"
+              }
+            ]
+          },
+          {
+            "id": "onToy8Click",
+            "label": "On click",
+            "type": "text",
+            "default": "",
+            "description": "URL to navigate to when clicked. From code you can also pass a function \u2014 same prop name, type-detected at runtime."
+          }
+        ]
+      },
+      {
+        "label": "Confetti",
+        "fields": [
+          {
+            "id": "confettiCount",
+            "label": "Confetti Count",
+            "type": "slider",
+            "default": 40,
+            "min": 0,
+            "max": 120,
+            "step": 1,
+            "description": "Sparkle particles drifting through the scene. 30\u201360 reads as festive; 0 disables."
+          }
+        ]
+      },
+      {
+        "label": "Background",
+        "fields": [
+          {
+            "id": "bgTop",
+            "label": "Background Top",
+            "type": "color",
+            "default": "#ffe7c2",
+            "description": "Warm pastel \u2014 top of the radial sky gradient."
+          },
+          {
+            "id": "bgBottom",
+            "label": "Background Bottom",
+            "type": "color",
+            "default": "#ffc1d6",
+            "description": "Soft pink \u2014 bottom of the gradient. Combined with the top this gives the toy-shop atmosphere."
+          },
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false,
+            "description": "Skip the gradient backdrop so the hero can sit over an existing page background."
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "headingFontFamily",
+            "label": "Heading Font",
+            "type": "font",
+            "default": "Inherit",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

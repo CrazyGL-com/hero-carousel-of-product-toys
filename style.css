@@ -1,0 +1,70 @@
+/* Carousel of Product Toys — Three.js stage + centred toy-shop copy.
+   All selectors scoped under `crazygl-hero[data-crazygl="carousel-of-product-toys"]`
+   so styles never leak to other heroes on the explore page. */
+
+crazygl-hero[data-crazygl="carousel-of-product-toys"] {
+	.crazygl-copt-canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		display: block;
+		touch-action: none; /* avoid mobile drag-scroll fighting hover focus */
+	}
+
+	.crazygl-copt-content {
+		max-width: var(--crazygl-inner-width, 1180px);
+		margin: 0 auto;
+		padding: clamp(2rem, 5vw, 4rem);
+		color: #2b1a18;
+		width: 100%;
+		text-align: center;
+
+		crazygl-heading,
+		h1 {
+			display: block;
+			font-family: var(--crazygl-heading-font, "Inter", system-ui, -apple-system, "Segoe UI", sans-serif);
+			font-weight: 800;
+			font-size: clamp(2.4rem, 5.6vw, 4.4rem);
+			line-height: 1.0;
+			letter-spacing: -0.03em;
+			color: #281418;
+			margin: 0 0 1rem;
+			white-space: pre-wrap;
+			text-shadow:
+				0 1px 0 rgba(255, 255, 255, 0.5),
+				0 2px 18px rgba(120, 60, 80, 0.18);
+		}
+
+		crazygl-subheading,
+		p {
+			display: block;
+			font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+			font-weight: 500;
+			font-size: clamp(0.98rem, 1.35vw, 1.18rem);
+			line-height: 1.55;
+			color: rgba(40, 20, 24, 0.78);
+			max-width: 36em;
+			margin: 0 auto;
+			text-shadow: 0 1px 4px rgba(255, 255, 255, 0.35);
+		}
+
+		crazygl-columns {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 2.2rem;
+			max-width: 48rem;
+			margin: 0 auto;
+			text-align: left;
+		}
+
+		h2 {
+			font-family: var(--crazygl-heading-font, "Inter", system-ui, sans-serif);
+			font-weight: 700;
+			font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+			color: #281418;
+			margin: 0 0 0.4rem;
+			letter-spacing: -0.015em;
+		}
+	}
+}
