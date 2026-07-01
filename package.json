@@ -1,7 +1,7 @@
 {
   "name": "@crazygl/hero-carousel-of-product-toys",
-  "version": "0.1.0",
-  "description": "Carousel of Product Toys — a slowly turning toy shelf where 5–8 chunky 3D product mascots rotate around the headline. Hover a toy to focus it; click to navigate.",
+  "version": "0.1.1",
+  "description": "Carousel of Product Toys — A slowly turning toy shelf — 5–8 chunky plastic-toy product icons rotate around the headline like collectibles on a display stand. Hover a toy to bring it forward; click to navigate. A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -21,7 +21,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@crazygl/core": "^0.1.0",
+    "@crazygl/core": "^0.1.1",
     "three": "^0.184.0"
   },
   "peerDependencies": {
@@ -37,5 +37,32 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "keywords": [
+    "three",
+    "3d",
+    "carousel",
+    "toys",
+    "products",
+    "playful",
+    "marketplace",
+    "saas",
+    "shelf",
+    "interactive",
+    "carousel-of-product-toys",
+    "crazygl",
+    "hero",
+    "hero-section",
+    "webgl",
+    "react",
+    "animation",
+    "ui",
+    "landing-page",
+    "frontend",
+    "component",
+    "canvas"
+  ],
+  "bugs": {
+    "url": "https://github.com/crazygl-com/hero-carousel-of-product-toys/issues"
   }
 }
